@@ -1,6 +1,7 @@
 [package]
 name = "ricochet-pty"
 description = "ConPTY hosting for Ricochet"
+publish = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

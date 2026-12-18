@@ -1,6 +1,7 @@
 [package]
 name = "ricochet-core"
 description = "A terminal tab without a window: shell, screen and Smart Run"
+publish = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

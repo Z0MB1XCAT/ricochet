@@ -75,7 +75,10 @@ impl Temp {
         let dir =
             std::env::temp_dir().join(format!("ricochet test & (é) {name} {}", std::process::id()));
         std::fs::create_dir_all(dir.join("sub dir")).unwrap();
-        Self(dir)
+        // The temporary folder can have a short name, such as RUNNER~1, but
+        // shells report the long one.
+        let long = dir.canonicalize().unwrap();
+        Self(long.to_str().unwrap().trim_start_matches(r"\\?\").into())
     }
 }
 
