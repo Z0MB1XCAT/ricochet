@@ -321,7 +321,11 @@ impl View {
         let labels: Vec<_> = self
             .tabs
             .iter()
-            .map(|p| Label { text: &p.label, color: theme.shell(p.tab.shell()) })
+            .map(|p| Label {
+                text: &p.label,
+                symbol: symbol(p.tab.shell()),
+                color: theme.shell(p.tab.shell()),
+            })
             .collect();
         self.frame.shapes.clear();
         let search = self.search.as_ref().map(|s| (s.text(), s.status()));
@@ -1367,4 +1371,14 @@ fn grid_size(m: Metrics, window: PhysicalSize<u32>) -> Size {
     };
     debug_assert!(size.columns() > 0);
     size
+}
+
+/// Stands for a shell on its tab.
+fn symbol(shell: ShellKind) -> &'static str {
+    match shell {
+        ShellKind::Cmd => "C:",
+        ShellKind::PowerShell => ">_",
+        ShellKind::Bash => "$",
+        ShellKind::Other => "*",
+    }
 }

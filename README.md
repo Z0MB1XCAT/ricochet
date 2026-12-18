@@ -69,7 +69,7 @@ Windows Terminal isn't in the chart because I tested it on a separate run. It pr
 
 Click **▾** next to the tabs and open **Customise**. You can pick from ten themes and any fixed-width font on your PC. The text size, cursor, margin and colours are in there too. Changes show up straight away and stay saved.
 
-Each shell has its own colour on the tab and the cursor, so you can see where you are: orange is CMD, blue is PowerShell and green is Bash.
+Each shell has its own symbol on the tab, and its own colour there and on the cursor. Orange `C:` is CMD, blue `>_` is PowerShell and green `$` is Bash.
 
 <details>
 <summary>The settings file</summary>
@@ -82,18 +82,33 @@ If you make a typo, Ricochet tells you what's wrong and carries on with the sett
 
 ## Install
 
-There's no download yet, so you have to build it. You need Windows 10 1809 or newer, [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+You need Windows 10 1809 or newer.
+
+1. Download the x64 zip from [the latest release](../../releases/latest). If your PC has an ARM processor, take the arm64 one.
+2. Extract all of it. Ricochet needs the files next to it.
+3. Open `ricochet.exe`.
+
+Windows might warn you the first time, because I haven't paid for a certificate to sign it with. You can check your download against `SHA256SUMS.txt`, which is on the same page.
+
+To add Ricochet to the Start menu and to the right-click menu for folders, open a terminal in the extracted folder and run this. It doesn't need admin.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+<details>
+<summary>Build it yourself</summary>
+
+You need [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\package.ps1
 dist\Ricochet\ricochet.exe
 ```
 
-The first line also downloads Microsoft's ConPTY and checks its hash. To add Ricochet to the Start menu and to the right-click menu for folders, run this as well. It doesn't need admin.
+The first line also downloads Microsoft's ConPTY and checks its hash.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File dist\Ricochet\install.ps1
-```
+</details>
 
 <details>
 <summary>Make it your default terminal, or uninstall it</summary>

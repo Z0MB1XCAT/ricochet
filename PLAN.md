@@ -16,11 +16,11 @@ Ricochet is Windows only until 1.0. I'm also leaving out AI features, accounts, 
 | 0.3 | Command palette, ligatures, drop-down window, several windows, restoring your tabs, a notification when a long command ends, jumping between prompts | No known crashes or lost data |
 | 1.0 | Screen reader support, settings docs, winget and Scoop | It survives hours of heavy use, and the settings file won't change any more |
 
-0.1 and most of 0.2 are built. The code below exists, but nobody has tried it yet:
+0.1.0 is the first release, and most of 0.2 is in it already. The code below exists, but nobody has tried it yet:
 
-- SSH and Claude Code
+- SSH
 - Input methods, like Japanese
-- Selecting with the mouse, copy and paste
+- Selecting text inside programs that use the mouse themselves
 - Moving between monitors with different scaling
 - Carrying on after the graphics driver restarts
 
@@ -162,17 +162,13 @@ What I want to add:
 - Hours of output, resizing and opening tabs while watching memory
 - A crash log that stays on your PC
 
-## Before it goes public
+## Still to check
 
-1. Push to a private repository and get CI passing. It has never run.
-2. Use GitHub's private email for commits if I don't want my real one public.
-3. Try everything on the untested list above.
-4. Put the full licence texts of the Rust libraries in `THIRD-PARTY-NOTICES.md`.
-5. Set up releases: a tag should build x64 and ARM64 zips and an installer, with checksums.
-6. Try it on another PC without Rust on it, ideally Windows 10 with a different graphics card.
-7. Check Smart Run and links for security, because both turn text into something that runs.
-8. Decide about signing. Windows may warn people about an unsigned download.
-9. Check the name for trademarks. Other projects use it, including a messenger with about 3,900 stars. `ricochet` is taken on crates.io, but `ricochet-term` is free.
+1. Try everything on the untested list above.
+2. Try it on another PC without Rust on it, ideally Windows 10 with a different graphics card, and on an ARM64 one.
+3. Check Smart Run for security, because it turns text into something that runs.
+4. Decide about signing. Windows warns people about an unsigned download.
+5. Check the name for trademarks. Other projects use it, including a messenger with about 3,900 stars. `ricochet` is taken on crates.io, but `ricochet-term` is free.
 
 ## What could go wrong
 
