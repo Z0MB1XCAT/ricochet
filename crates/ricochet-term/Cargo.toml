@@ -1,0 +1,13 @@
+[package]
+name = "ricochet-term"
+description = "Terminal state and prompt tracking for Ricochet"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+alacritty_terminal = "=0.26.0"
+
+[lints]
+workspace = true

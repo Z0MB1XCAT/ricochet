@@ -1,0 +1,20 @@
+name: Smart Run got a line wrong
+description: It changed a line it should have left alone, or missed one it should have fixed
+labels: [smart-run]
+body:
+  - type: input
+    attributes:
+      label: What did you type?
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Which shell were you in?
+      options: [CMD, Windows PowerShell 5.1, PowerShell 7]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did Ricochet do, and what should it have done?
+    validations:
+      required: true

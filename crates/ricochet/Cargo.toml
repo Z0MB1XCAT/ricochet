@@ -1,0 +1,21 @@
+[package]
+name = "ricochet"
+description = "A fast Windows terminal that understands what you typed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+arboard = { version = "3", default-features = false }
+ricochet-core = { path = "../ricochet-core" }
+ricochet-platform = { path = "../ricochet-platform" }
+ricochet-render = { path = "../ricochet-render" }
+toml_edit = "0.23"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[lints]
+workspace = true

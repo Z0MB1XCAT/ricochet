@@ -1,0 +1,20 @@
+name: Bug report
+description: Something's broken
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what should have happened?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How can I make it happen?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: Your Ricochet version, your Windows version (run winver) and your graphics card
+    validations:
+      required: true

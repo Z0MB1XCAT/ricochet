@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ricochet">
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#2c2620"/><stop offset="1" stop-color="#15120e"/></linearGradient>
+    <linearGradient id="chevron" x2="0" y2="1"><stop stop-color="#ffa467"/><stop offset="1" stop-color="#f8743a"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="254" height="254" rx="55.3" fill="url(#tile)" stroke="#463d33" stroke-width="2"/>
+  <polygon points="62.51,66.35 97.20,66.35 158.85,128.00 97.20,189.65 62.51,189.65 124.15,128.00" fill="url(#chevron)" stroke="url(#chevron)" stroke-width="8.70" stroke-linejoin="round"/>
+  <rect x="179.0" y="62" width="28.0" height="132" rx="4.35" fill="#f5efe6"/>
+</svg>

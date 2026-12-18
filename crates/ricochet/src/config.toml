@@ -1,0 +1,42 @@
+# Ricochet settings. Save this file, then click back into Ricochet to apply it.
+version = 1
+
+# The shell new tabs open with: powershell, cmd or bash
+shell = "powershell"
+
+# ricochet, catppuccin, dracula, gruvbox, nord, one-dark, rose-pine, tokyo-night,
+# classic or light
+theme = "ricochet"
+
+# block, bar or underline. Programs can still choose their own.
+cursor = "block"
+
+# The margin around the text, from 0 to 64.
+padding = 8
+
+smart_run = "suggest" # suggest, auto or off
+
+# Lines kept above the screen. Applies to new tabs.
+scrollback = 10000
+
+# Ask before closing something that is still running.
+confirm_close = true
+
+[font]
+family = "Cascadia Mono"
+size = 12
+
+[colors]
+# These change single colours of the theme.
+# Remove the "#~ " in front of a line to use it.
+#~ background = "#16130f"
+#~ foreground = "#d8d4cf"
+#~ selection = "#47433f"
+# Without this, the cursor takes the colour of the shell.
+#~ cursor = "#ff8a4c"
+# The colour of each shell, on its tab and cursor.
+#~ cmd = "#ff8a4c"
+#~ powershell = "#5fa8e6"
+#~ bash = "#8fc46b"
+# Black, red, green, yellow, blue, magenta, cyan, white, then the bright ones.
+#~ palette = ["#2a251f", "#e5604d", "#8fb573", "#e0a84e", "#6f9fc8", "#c08bb5", "#6db5a8", "#cfc8be", "#6f665b", "#ff7d66", "#a9d18a", "#f7c46c", "#8dbde6", "#dba6d0", "#8ad3c5", "#f7f3ec"]

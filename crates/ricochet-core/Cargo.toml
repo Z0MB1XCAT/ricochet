@@ -1,0 +1,15 @@
+[package]
+name = "ricochet-core"
+description = "A terminal tab without a window: shell, screen and Smart Run"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+ricochet-pty = { path = "../ricochet-pty" }
+ricochet-smart = { path = "../ricochet-smart" }
+ricochet-term = { path = "../ricochet-term" }
+
+[lints]
+workspace = true

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+<defs><clipPath id="c"><rect width="1200" height="320" rx="20"/></clipPath>
+<clipPath id="high"><rect width="1200" height="160"/></clipPath><clipPath id="low"><rect y="160" width="1200" height="160"/></clipPath>
+<linearGradient id="fade" x1="600" x2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#16130f"/><stop offset="1" stop-color="#16130f" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect width="1200" height="320" fill="#16130f"/>
+<g stroke-width="7" stroke-linecap="square"><line x1="924" y1="330" x2="1104" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="1.00"/>
+<line x1="924" y1="-10" x2="1104" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="1.00"/>
+<line x1="900" y1="330" x2="1080" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.91"/>
+<line x1="900" y1="-10" x2="1080" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.91"/>
+<line x1="876" y1="330" x2="1056" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.82"/>
+<line x1="876" y1="-10" x2="1056" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.82"/>
+<line x1="852" y1="330" x2="1032" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.73"/>
+<line x1="852" y1="-10" x2="1032" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.73"/>
+<line x1="828" y1="330" x2="1008" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.65"/>
+<line x1="828" y1="-10" x2="1008" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.65"/>
+<line x1="804" y1="330" x2="984" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.57"/>
+<line x1="804" y1="-10" x2="984" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.57"/>
+<line x1="780" y1="330" x2="960" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.49"/>
+<line x1="780" y1="-10" x2="960" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.49"/>
+<line x1="756" y1="330" x2="936" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.41"/>
+<line x1="756" y1="-10" x2="936" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.41"/>
+<line x1="732" y1="330" x2="912" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.34"/>
+<line x1="732" y1="-10" x2="912" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.34"/>
+<line x1="708" y1="330" x2="888" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.28"/>
+<line x1="708" y1="-10" x2="888" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.28"/>
+<line x1="684" y1="330" x2="864" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.21"/>
+<line x1="684" y1="-10" x2="864" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.21"/>
+<line x1="660" y1="330" x2="840" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.16"/>
+<line x1="660" y1="-10" x2="840" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.16"/>
+<line x1="636" y1="330" x2="816" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.11"/>
+<line x1="636" y1="-10" x2="816" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.11"/>
+<line x1="612" y1="330" x2="792" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.06"/>
+<line x1="612" y1="-10" x2="792" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.06"/>
+<line x1="588" y1="330" x2="768" y2="150" clip-path="url(#low)" stroke="#ff8a4c" stroke-opacity="0.02"/>
+<line x1="588" y1="-10" x2="768" y2="170" clip-path="url(#high)" stroke="#5fa8e6" stroke-opacity="0.02"/></g>
+<rect width="780" height="320" fill="url(#fade)"/>
+<rect x="1104" width="20" height="320" fill="#f5efe6"/>
+<svg x="64" y="76" width="92" height="92" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#2c2620"/><stop offset="1" stop-color="#15120e"/></linearGradient>
+    <linearGradient id="chevron" x2="0" y2="1"><stop stop-color="#ffa467"/><stop offset="1" stop-color="#f8743a"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="254" height="254" rx="55.3" fill="url(#tile)" stroke="#463d33" stroke-width="2"/>
+  <polygon points="62.51,66.35 97.20,66.35 158.85,128.00 97.20,189.65 62.51,189.65 124.15,128.00" fill="url(#chevron)" stroke="url(#chevron)" stroke-width="8.70" stroke-linejoin="round"/>
+  <rect x="179.0" y="62" width="28.0" height="132" rx="4.35" fill="#f5efe6"/>
+</svg>
+<text x="178" y="148" font-family="Segoe UI Variable Display, Segoe UI" font-weight="650" font-size="84" letter-spacing="-3.2" fill="#f5efe6">Ricochet</text>
+<text x="66" y="232" font-family="Segoe UI Variable Display, Segoe UI" font-size="27" letter-spacing="-.2" fill="#cfc8be">A Windows terminal that finds the right shell for you</text>
+</g></svg>
