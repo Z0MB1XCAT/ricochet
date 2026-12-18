@@ -11,7 +11,7 @@ arboard = { version = "3", default-features = false }
 ricochet-core = { path = "../ricochet-core" }
 ricochet-platform = { path = "../ricochet-platform" }
 ricochet-render = { path = "../ricochet-render" }
-toml_edit = "0.23"
+toml_edit = "0.25"
 winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
 
 [build-dependencies]
