@@ -1,6 +1,7 @@
 [package]
 name = "ricochet-term"
 description = "Terminal state and prompt tracking for Ricochet"
+publish = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
