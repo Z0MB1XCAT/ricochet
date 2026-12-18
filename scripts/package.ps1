@@ -27,4 +27,25 @@ Copy-Item "$root\shell\*" "$out\shell"
 Get-ChildItem $root -File | Where-Object Name -like 'LICENSE*' | Copy-Item -Destination $out
 Get-ChildItem $root -File | Where-Object Name -eq 'THIRD-PARTY-NOTICES.md' | Copy-Item -Destination $out
 Copy-Item "$PSScriptRoot\install.ps1" $out
+
+# The licence texts of the Rust libraries in the program, each text once.
+$manifest = "$root\Cargo.toml"
+$used = cargo tree --locked --manifest-path $manifest -p ricochet -e normal --target $target --prefix none --format '{p}' |
+    ForEach-Object { ($_ -split ' ')[0..1] -join ' ' } | Sort-Object -Unique
+if ($LASTEXITCODE) { throw 'cargo tree failed' }
+$packages = (cargo metadata --locked --format-version 1 --manifest-path $manifest --filter-platform $target | ConvertFrom-Json).packages |
+    Where-Object { $_.source -and $used -contains "$($_.name) v$($_.version)" } | Sort-Object name, version
+if (-not $packages) { throw 'no libraries found' }
+$texts = [ordered]@{}
+foreach ($package in $packages) {
+    foreach ($file in Get-ChildItem (Split-Path $package.manifest_path) -File | Where-Object Name -match '^(licen[sc]e|copying|notice|unlicense)') {
+        $text = ([IO.File]::ReadAllText($file.FullName) -replace "`r`n", "`n").Trim()
+        if (-not $texts.Contains($text)) { $texts[$text] = @() }
+        $texts[$text] += "$($package.name) $($package.version)"
+    }
+}
+$parts = @("Rust libraries in ricochet.exe. The standard library is also in there: https://github.com/rust-lang/rust`n")
+$parts += $packages | ForEach-Object { "$($_.name) $($_.version), $($_.license), $($_.repository)" }
+$parts += foreach ($text in $texts.Keys) { "`n$('-' * 78)`n$(($texts[$text] | Select-Object -Unique) -join ', ')`n`n$text" }
+[IO.File]::WriteAllText("$out\LICENSES-RUST.txt", ($parts -join "`n") + "`n")
 "Built $out"

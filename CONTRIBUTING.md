@@ -42,3 +42,9 @@ If your change could make it slower, run `ricochet-bench` before and after and p
 ## Pictures
 
 The logo and icon are drawn by `python scripts/make-icon.py`, and the README banner and chart by `python scripts/make-readme-art.py`. Edit the scripts, because the files get overwritten.
+
+## Making a release
+
+1. Change `version` in `Cargo.toml`, run `cargo check` so `Cargo.lock` follows, and give the version a heading in `CHANGELOG.md`.
+2. Merge that, then push a tag like `v0.1.0` from `main`.
+3. GitHub builds both zips and puts them in a draft release. Try the x64 one, then publish the draft.

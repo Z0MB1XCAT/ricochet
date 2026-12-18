@@ -1,0 +1,60 @@
+name: Release
+
+# A tag like v0.1.0 builds the downloads and puts them in a draft release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc }
+          - { arch: arm64, target: aarch64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag is the version in Cargo.toml
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages.Where({ $_.name -eq 'ricochet' }).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME but Cargo.toml says $version." }
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - run: ./scripts/package.ps1 -Arch ${{ matrix.arch }}
+      - if: matrix.arch == 'x64'
+        run: cargo test --workspace --locked
+      - run: Compress-Archive dist/Ricochet "ricochet-$env:GITHUB_REF_NAME-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.arch }}
+          path: ricochet-*.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "CHANGELOG.md has nothing about $version"; exit 1; }
+          cd files
+          sha256sum ricochet-*.zip | tee SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Ricochet $version" --notes-file ../notes.md ricochet-*.zip SHA256SUMS.txt

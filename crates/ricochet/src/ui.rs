@@ -58,6 +58,8 @@ pub struct Layout {
 
 pub struct Label<'a> {
     pub text: &'a str,
+    /// What the prompt of the shell looks like.
+    pub symbol: &'static str,
     /// The colour of the shell.
     pub color: u32,
 }
@@ -248,17 +250,21 @@ impl Layout {
                 let height = tab.height - inset * 2.0;
                 shapes.push(fill(Rect { y: tab.y + inset, height, ..tab }, radius, raised));
             }
-            // The cursor of that shell, so a tab is recognised by what types in it.
-            let height = self.px(14.0);
-            let mark = Rect {
-                x: tab.x + self.px(11.0),
+            let (width, height) = (self.px(22.0), self.px(18.0));
+            let badge = Rect {
+                x: tab.x + self.px(8.0),
                 y: tab.y + ((tab.height - height) / 2.0).round(),
-                width: self.px(if active { 7.0 } else { 3.0 }),
+                width,
                 height,
             };
-            shapes.push(fill(mark, 0.0, label.color));
+            let under = if active { theme.background } else { strip };
+            // The colours are made for dark themes and too pale to read on a light one.
+            let color = mix(label.color, 0, if theme.is_light() { 0.35 } else { 0.0 });
+            let ink = if active { color } else { mix(under, color, 0.75) };
+            shapes.push(fill(badge, self.px(4.0), mix(under, color, 0.18)));
+            shapes.push(Shape::Badge { rect: badge, text: label.symbol, color: ink });
             let close = self.close_tab(i);
-            let x = tab.x + self.px(26.0);
+            let x = badge.x + badge.width + self.px(8.0);
             let right = close.map_or(tab.x + tab.width, |c| c.x) - self.px(4.0);
             if right > x + self.px(12.0) {
                 shapes.push(Shape::Label {

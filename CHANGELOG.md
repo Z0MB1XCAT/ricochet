@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0, 18 December 2026
 
-Everything so far, since there hasn't been a release yet.
+The first release. I've only used it on my own PC so far, so if something breaks on yours, please open an issue. The ARM64 version builds, but I don't have a PC to try it on.
 
 ### Smart Run
 
@@ -13,7 +13,7 @@ Everything so far, since there hasn't been a release yet.
 
 ### The window
 
-- Tabs with a colour for each shell. New ones open in the folder you're in
+- Tabs with a symbol and a colour for each shell. New ones open in the folder you're in
 - Find, a scrollbar and links you can Ctrl+click
 - Copy, paste, text size, full screen, emoji and wide characters
 - Asks before closing something that's still running

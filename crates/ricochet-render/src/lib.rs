@@ -93,6 +93,12 @@ pub enum Shape {
         icon: char,
         color: u32,
     },
+    /// A few bold characters in the centre.
+    Badge {
+        rect: Rect,
+        text: &'static str,
+        color: u32,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -154,6 +160,7 @@ pub struct Fonts {
     faces: [Face; 4],
     label: IDWriteTextFormat,
     icon: IDWriteTextFormat,
+    badge: IDWriteTextFormat,
     layouts: HashMap<(Box<str>, usize), (IDWriteTextLayout, f32)>,
     size: f32,
     metrics: Metrics,
@@ -414,6 +421,9 @@ impl Renderer {
                     self.context.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
                     text(icon.encode_utf8(&mut [0; 4]), &self.fonts.icon, *rect, *color);
                     self.context.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_DEFAULT);
+                }
+                Shape::Badge { rect, text: badge, color } => {
+                    text(badge, &self.fonts.badge, *rect, *color);
                 }
             }
         }
@@ -697,11 +707,11 @@ impl Fonts {
                 baseline: (ascent + gap / 2.0).round(),
                 line: (f32::from(design.underlineThickness) * unit).round().max(1.0),
             };
-            let interface = |name, size: f32| -> Result<IDWriteTextFormat> {
+            let interface = |name, weight, size: f32| -> Result<IDWriteTextFormat> {
                 let format = factory.CreateTextFormat(
                     name,
                     None,
-                    DWRITE_FONT_WEIGHT_NORMAL,
+                    weight,
                     DWRITE_FONT_STYLE_NORMAL,
                     DWRITE_FONT_STRETCH_NORMAL,
                     (size * scale).round(),
@@ -711,16 +721,18 @@ impl Fonts {
                 format.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER)?;
                 Ok(format)
             };
-            let label = interface(w!("Segoe UI"), 12.0)?;
+            let label = interface(w!("Segoe UI"), DWRITE_FONT_WEIGHT_NORMAL, 12.0)?;
             let trimming = DWRITE_TRIMMING {
                 granularity: DWRITE_TRIMMING_GRANULARITY_CHARACTER,
                 ..Default::default()
             };
             label.SetTrimming(&trimming, &factory.CreateEllipsisTrimmingSign(&label)?)?;
             // Comes with Windows 10 and 11.
-            let icon = interface(w!("Segoe MDL2 Assets"), 10.0)?;
+            let icon = interface(w!("Segoe MDL2 Assets"), DWRITE_FONT_WEIGHT_NORMAL, 10.0)?;
             icon.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER)?;
-            Ok(Self { factory, faces, label, icon, layouts: HashMap::new(), size, metrics })
+            let badge = interface(w!("Consolas"), DWRITE_FONT_WEIGHT_BOLD, 11.0)?;
+            badge.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER)?;
+            Ok(Self { factory, faces, label, icon, badge, layouts: HashMap::new(), size, metrics })
         }
     }
 
